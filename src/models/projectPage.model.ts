@@ -196,6 +196,15 @@ const projectCardSchema = new Schema(
       type: Number,
       default: 0,
     },
+
+    // Only meaningful when this card is grouped under the "Private" tab
+    // (i.e. category resolves to "Villa") — picks which Private sub-tab
+    // ("Bespoke" or "B2C Kitchens") the card appears under.
+    privateGroup: {
+      type: String,
+      enum: ["bespoke", "b2c-kitchens"],
+      default: "b2c-kitchens",
+    },
   },
   {
     _id: true,
