@@ -278,6 +278,12 @@ const projectsSectionSchema = new Schema(
 
 const testimonialItemSchema = new Schema(
   {
+    // Shown on the website as "personName - clientName"
+    personName: {
+      type: localizedTextSchema,
+      default: () => ({}),
+    },
+
     clientName: {
       type: localizedTextSchema,
       default: () => ({}),
