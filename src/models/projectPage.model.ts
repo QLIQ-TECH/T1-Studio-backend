@@ -147,6 +147,14 @@ const projectCardSchema = new Schema(
       default: () => ({}),
     },
 
+    // Optional set of additional photos. When non-empty, the card's image
+    // opens a scrollable lightbox gallery instead of (or in addition to)
+    // linking to a detail page.
+    gallery: {
+      type: [imageSchema],
+      default: [],
+    },
+
     href: {
       type: String,
       default: "",
